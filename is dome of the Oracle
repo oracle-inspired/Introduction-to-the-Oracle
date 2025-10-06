@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>16‑Hour Kabbalah Masterclass — The Greatest Teacher</title>
+  <style>
+    :root{
+      --bg:#1a0a3c;
+      --card:#2b1c55;
+      --muted:#cfcce0;
+      --accent:#f6c27a;
+      --glass:rgba(255,255,255,0.03);
+      --maxw:1100px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:linear-gradient(180deg,#120b2b 0%, #1a0a3c 100%); color:#fff; display:flex; justify-content:center; padding:28px}
+    .wrap{width:100%; max-width:var(--maxw)}
+    header{display:flex; gap:18px; align-items:center; margin-bottom:18px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffd8a8);display:flex;align-items:center;justify-content:center;color:#062034;font-weight:800;font-size:22px}
+    h1{margin:0;font-size:26px;color:#f6f0ff}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+
+    .controls{display:flex;gap:8px;margin:14px 0 18px}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ffd8a8);color:#072033;font-weight:700}
+
+    main{display:grid;grid-template-columns:320px 1fr; gap:18px}
+    nav.course{position:sticky; top:28px; align-self:start; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:12px}
+    nav.course h3{margin:0 0 8px;color:#f6f0ff}
+    nav.course ul{list-style:none;padding:0;margin:0; max-height:68vh; overflow:auto}
+    nav.course li{margin:8px 0}
+    nav.course a{color:var(--muted); text-decoration:none; display:block; padding:8px; border-radius:8px}
+    nav.course a.active, nav.course a:hover{background:rgba(255,255,255,0.05); color:#fff}
+
+    section.content{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px}
+    .meta{display:flex; gap:12px; align-items:center; margin-bottom:8px}
+    .time{color:var(--muted); font-size:13px}
+
+    .chapter{margin-bottom:18px}
+    .chapter h2{margin:0 0 10px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px}
+
+    /* Accordion */
+    .accordion{border-radius:8px; overflow:hidden}
+    .accordion button{width:100%; text-align:left; padding:12px; border:none; background:#1a0a3c; color:var(--muted); font-weight:700; cursor:pointer}
+    .panel{padding:12px; display:none; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); color:var(--muted)}
+
+    /* Cards */
+    .card{background:#2b1c55;padding:12px;border-radius:10px}
+    .tools{display:flex; gap:8px; flex-wrap:wrap}
+    .tool{background:rgba(255,255,255,0.02); padding:8px 10px; border-radius:8px}
+
+    iframe.video{width:100%; height:360px; border-radius:10px; border:0}
+
+    footer{margin-top:12px;color:var(--muted); font-size:13px}
+
+    @media (max-width:960px){main{grid-template-columns:1fr} nav.course{position:relative; max-height:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">K</div>
+      <div>
+        <h1>16‑Hour Kabbalah Masterclass — Foundations & Practical Path</h1>
+        <p class="lead">Deep, mystical, and practical lessons inspired by Eitan Yardeni's style — with exercises, media, and 16-hour structured learning.</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button class="btn primary" id="startCourse">Start Course (16 hrs)</button>
+      <button class="btn" id="downloadSyllabus">Download Syllabus</button>
+      <button class="btn" id="toggleNotes">Toggle Notes</button>
+    </div>
+
+    <main>
+      <nav class="course" aria-label="Course outline">
+        <h3>Course Outline — 16 Hours</h3>
+        <ul id="outline"></ul>
+      </nav>
+
+      <section class="content" id="content" tabindex="0">
+        <div class="meta"><div class="time">Total: <strong>16 hours</strong> • 12 chapters • Practical toolkit included</div></div>
+      </section>
+    </main>
+
+    <footer>Built for deep learners — images and videos embedded for immediate study. Replace media with licensed assets for production.</footer>
+  </div>
+
+  <script>
+    // ====== Course data ======
+    const course = {
+      title: 'Foundations & Practical Kabbalah',
+      totalHours: 16,
+      chapters: [
+        {id:'ch1', title:'Foundations of Kabbalah (Intro & Map)', duration:2.5, anchor:'foundations', description:'Origins, Ein Sof, Tzimtzum, Lurianic myth, and the Tree of Life — conceptual map.'},
+        {id:'ch2', title:'Sefirot Deep Dive', duration:1.5, anchor:'sefirot', description:'Detailed study of the ten sefirot — their relationships and daily manifestations.'},
+        {id:'ch3', title:'The Zohar & Source Texts', duration:1.5, anchor:'zohar', description:'What the Zohar teaches about reality — reading, interpretation, and modern application.'},
+        {id:'ch4', title:'Tzimtzum, Shevirah & Tikkun', duration:1.5, anchor:'myth', description:'The creation myth, shattering of vessels, and the task of repair.'},
+        {id:'ch5', title:'Soul Theory: Neshama, Ruach, Nefesh', duration:1.0, anchor:'soul', description:'Kabbalistic layers of the soul and how they show in daily life.'},
+        {id:'ch6', title:'Suffering, Tests & Growth', duration:1.5, anchor:'suffering', description:'Why suffering exists, tests of the soul, and practical responses.'},
+        {id:'ch7', title:'Desire, Will & Manifestation', duration:1.0, anchor:'desire', description:'Kabbalistic view of desire and safe, aligned manifestation practices.'},
+        {id:'ch8', title:'Ethics, Relationships & Tikkun Olam', duration:1.0, anchor:'ethics', description:'How interpersonal life becomes the terrain of repair.'},
+        {id:'ch9', title:'Prayer, Intention & Meditation', duration:1.0, anchor:'prayer', description:'Practices to direct attention and align with the sefirot.'},
+        {id:'ch10', title:'Practical Tools: Daily Repair Routine', duration:1.0, anchor:'tools', description:'Micro-practices, journaling prompts and ritual for busy lives.'},
+        {id:'ch11', title:'Zohar in Action: Case Studies', duration:1.0, anchor:'case', description:'Modern readings and stories inspired by teachers like Eitan Yardeni.'},
+        {id:'ch12', title:'Integration & Next Steps (Creating a Practice)', duration:1.0, anchor:'integration', description:'How to integrate the 16 hours into a 90-day plan.'}
+      ]
+    }
+
+    // Populate outline
+    const outline = document.getElementById('outline')
+    course.chapters.forEach((c, idx)=>{
+      const li = document.createElement('li')
+      li.innerHTML = `<a href="#${c.anchor}" data-id="${c.id}">${idx+1}. ${c.title} <div style="font-size:12px;color:var(--muted)">${c.duration} hrs</div></a>`
+      outline.appendChild(li)
+    })
+
+    // Build content
+    const content = document.getElementById('content')
+
+    function generateSubtopics(ch){
+      const map = {
+        'ch1': ['Historical context & why Kabbalah now','Ein Sof explained simply','Tzimtzum: why space matters','Intro to Tree of Life & how to read it','Practical map: where to start in daily life'],
+        'ch2': ['Keter, Chokhmah, Binah — the intellectual root','Chesed & Gevurah — giving & limits','Tiferet: balance in action','Yesod & Malkhut — how inner forces show externally','Short exercises to sense each sefirah'],
+        'ch3': ['Origins of the Zohar','How to read mystical texts','Metaphor vs. literal meaning','Selected extracts with commentary','Practice: reading aloud & reflection'],
+        'ch4': ['Tzimtzum revisited','Shevirat HaKelim story','Where sparks hide in daily life','Principles of Tikkun — repair methods','Micro-rituals for repair'],
+        'ch5': ['Nefesh, Ruach, Neshama definitions','How they influence feelings & decisions','Soul tasks (Tikkunim) and your biography','Mapping your soul layer with journaling'],
+        'ch6': ['Suffering as a signal','Distinguishing tests from wounds','Tools to respond (compassion, action, study)','Casework & roleplay exercises'],
+        'ch7': ['Desire (Kabbalistic lens)','Safe manifestation: intention + action','Avoiding ego traps','Mini-practice: aligning desire with soul'],
+        'ch8': ['Tikkun Olam in relationships','Boundaries as holy discipline','Repair through conversation','Practical rituals before conflict'],
+        'ch9': ['Prayer vs. meditation','Intentional breathing & names','Short guided prayers tied to sefirot','How to create a daily 10-min practice'],
+        'ch10': ['Daily repair checklist','Micro-habits (5-minute acts)','Journaling templates (prompts)','Accountability systems & buddy practice'],
+        'ch11': ['Real life case studies','Modern teachers & applications','Media examples (Eitan Yardeni teachings)','Group reflection exercises'],
+        'ch12': ['90-day practice plan','How to measure progress','Where to go next: study paths','Community & teaching opportunities']
+      }
+      return (map[ch.id] || ['General subtopic A','General subtopic B']).map(s=>`<li>${s}</li>`).join('\n')
+    }
+
+    function createChapter(ch, idx){
+      const sec = document.createElement('div'); sec.className='chapter'; sec.id=ch.anchor
+      sec.innerHTML = `
+        <h2>${idx+1}. ${ch.title} <span style="font-size:13px;color:var(--muted);"> — ${ch.duration} hrs</span></h2>
+        <p style="color:var(--muted)">${ch.description}</p>
+        <div class="grid">
+          <div class="card">
+            <h3>Learning Goals</h3>
+            <ul style="color:var(--muted);margin:8px 0 0 18px">
+              <li>Clear conceptual map</li>
+              <li>3 practical takeaways to use daily</li>
+              <li>Short guided practice</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Session Plan</h3>
+            <ol style="color:var(--muted); margin:8px 0 0 18px">
+              <li>Lecture + visual map (25–40 min)</li>
+              <li>Text reading + guided commentary (20–30 min)</li>
+              <li>Practice: micro-exercises & journaling (15–30 min)</li>
+              <li>Q&A, reflection & homework (15 min)</li>
+            </ol>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h3>Interactive: Expand for details</h3>
+          <div class="accordion">
+            <button aria-expanded="false">Syllabus & Subtopics</button>
+            <div class="panel">
+              <h4>Subtopics</h4>
+              <ul style="color:var(--muted); margin-left:18px">
+                ${generateSubtopics(ch)}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Practice — Guided</h3>
+            <p style="color:var(--muted)">15–20 minute guided exercise tailored to this chapter. Use it to anchor learning into felt experience.</p>
+            <div style="margin-top:8px">
+              <iframe class="video" src="https://www.youtube.com/embed?listType=search&list=Eitan+Yardeni" title="Instructor video playlist" allowfullscreen></iframe>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Resources</h3>
+            <div style="color:var(--muted);margin-top:8px">
+              <div class="tools">
+                <div class="tool">Short reading (Zohar excerpt)</div>
+                <div class="tool">Worksheet PDF</div>
+                <div class="tool">Audio guide (MP3)</div>
+                <div class="tool">Reflection prompts</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+      return sec
+    }
+
+    // Append chapters
+    course.chapters.forEach((c, i)=>{
+      const node = createChapter(c, i)
+      content.appendChild(node)
+    })
+
+    // Accordion
+    document.querySelectorAll('.accordion button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const panel = btn.nextElementSibling
+        const expanded = btn.getAttribute('aria-expanded')==='true'
+        btn.setAttribute('aria-expanded', String(!expanded))
+        panel.style.display = expanded? 'none' : 'block'
+      })
+    })
+
+    // Outline link behaviour
+    document.querySelectorAll('nav.course a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault()
+        document.querySelectorAll('nav.course a').forEach(x=>x.classList.remove('active'))
+        a.classList.add('active')
+        const target = document.getElementById(a.getAttribute('href').slice(1))
+        target.scrollIntoView({behavior:'smooth', block:'start'})
+      })
+    })
+
+    // Buttons
+    document.getElementById('startCourse').addEventListener('click', ()=>{
+      document.getElementById(course.chapters[0].anchor).scrollIntoView({behavior:'smooth'})
+    })
+
+    document.getElementById('downloadSyllabus').addEventListener('click', ()=>{
+      const text = buildSyllabusText()
+      const blob = new Blob([text], {type:'text/plain'})
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a'); a.href=url; a.download='kabbalah_masterclass_syllabus.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
+    })
+
+    document.getElementById('toggleNotes').addEventListener('click', ()=>{
+      document.querySelectorAll('.panel').forEach(p=>p.style.display = p.style.display === 'none' ? 'block' : 'none')
+    })
+
+    function buildSyllabusText(){
+      let t = `16-Hour Kabbalah Masterclass\n\n`
+      course.chapters.forEach((c,i)=>{ 
+        t += `${i+1}. ${c.title} — ${c.duration} hrs\n`
+      })
+      t += `\nPractical tools included: worksheets, audio guides, reading list.`
+      return t
+    }
+
+    document.querySelectorAll('.panel').forEach(p=>p.style.display='none')
+  </script>
+</body>
+</html>
